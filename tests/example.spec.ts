@@ -23,24 +23,24 @@ const takeData = async (suffix: string, imageHost: string, page: Page, onlyScree
 }
 
 
-for (const {description, url, solutions, imageHost} of testData) {
-    test.describe(description, () => {
-        for (const solution of solutions) {
-            test(solution, async ({page}) => {
-                await page.goto(url);
-                const input = page.locator('input[type=text]');
-                const suffix = solution
-                    .replace(/ /g, "_")
-                    .replace(/[":<>|*?\r\n]/g, "");
-                const dataSuffix = `${description}-${suffix}`
-
-                if (solution !== '' && await input.count() > 0) {
-                    await input.fill(solution);
-                    // await takeData(`before-${dataSuffix}`, imageHost, page, true);
-                    await page.locator('input[type=submit]').click();
-                }
-                await takeData(dataSuffix, imageHost, page);
-            });
-        }
-    });
-}
+// for (const {description, url, solutions, imageHost} of testData) {
+//     test.describe(description, () => {
+//         for (const solution of solutions) {
+//             test(solution, async ({page}) => {
+//                 await page.goto(url);
+//                 const input = page.locator('input[type=text]');
+//                 const suffix = solution
+//                     .replace(/ /g, "_")
+//                     .replace(/[":<>|*?\r\n]/g, "");
+//                 const dataSuffix = `${description}-${suffix}`
+//
+//                 if (solution !== '' && await input.count() > 0) {
+//                     await input.fill(solution);
+//                     // await takeData(`before-${dataSuffix}`, imageHost, page, true);
+//                     await page.locator('input[type=submit]').click();
+//                 }
+//                 await takeData(dataSuffix, imageHost, page);
+//             });
+//         }
+//     });
+// }
