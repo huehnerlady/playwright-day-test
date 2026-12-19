@@ -57,7 +57,7 @@ for (let i = startIndex; i < total; i++) {
 
         }
         await page.waitForTimeout(1000);
-        await page.screenshot({path: `screenshot-${kombiName}.png`, fullPage: true});
+      //  await page.screenshot({path: `screenshot-${kombiName}.png`, fullPage: true});
         await page.getByText("Schlüssel ausprobieren").click();
         await page.getByText("Schlüssel einsetzen").click();
         await page.waitForTimeout(1000);
@@ -66,6 +66,6 @@ for (let i = startIndex; i < total; i++) {
             console.log(`SOLUTION ${i}(${kombiName})`);
             await page.screenshot({path: `solution-${kombiName}.png`, fullPage: true});
         }
-        await page.screenshot({path: `screenshot-${kombiName}2.png`, fullPage: true});
+       // await page.screenshot({path: `screenshot-${kombiName}2.png`, fullPage: true});
     });
 }
