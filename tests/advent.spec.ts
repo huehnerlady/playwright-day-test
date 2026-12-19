@@ -39,7 +39,7 @@ for (let i = startIndex; i < total; i++) {
         await page.goto('http://diegrenzenlosen.de/advent2026/Tuer_18zpq2uzl/');
         await page.locator('button.d2').click();
         await page.getByText("Rohling nehmen").click();
-        console.log(`Test ${kombiName}`);
+        console.log(`Test ${i}(${kombiName})`);
 
         for (let i = 0; i < positions; i++) {
             switch (kombi[i]) {
@@ -62,7 +62,7 @@ for (let i = startIndex; i < total; i++) {
         await page.getByText("Schlüssel einsetzen").click();
         const input = page.locator('DAS SCHLOSS GIBT NACH');
         if (await input.count() > 0) {
-            console.log(`solution ${kombiName}`);
+            console.log(`SOLUTION ${i}(${kombiName})`);
             await page.screenshot({path: `solution-${kombiName}.png`, fullPage: true});
         }
         await page.screenshot({path: `screenshot-${kombiName}2.png`, fullPage: true});
