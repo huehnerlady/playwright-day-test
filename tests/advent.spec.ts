@@ -60,6 +60,7 @@ for (let i = startIndex; i < total; i++) {
         await page.screenshot({path: `screenshot-${kombiName}.png`, fullPage: true});
         await page.getByText("Schlüssel ausprobieren").click();
         await page.getByText("Schlüssel einsetzen").click();
+        await page.waitForTimeout(1000);
         const input = page.locator('DAS SCHLOSS GIBT NACH');
         if (await input.count() > 0) {
             console.log(`SOLUTION ${i}(${kombiName})`);
