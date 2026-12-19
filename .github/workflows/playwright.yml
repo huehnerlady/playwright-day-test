@@ -39,21 +39,21 @@ jobs:
       run:  npx playwright test
     - uses: actions/upload-artifact@v7.0.1
       name: upload test-report
-      if: ${{ !cancelled() }}
+      if: ${{ always() }}
       with:
         name: playwright-report
         path: playwright-report/
         retention-days: 3
     - uses: actions/upload-artifact@v7.0.1
       name: upload screenshots
-      if: ${{ !cancelled() }}
+      if: ${{ always() }}
       with:
         name: screenshots
         path: screenshot*.png
         retention-days: 10
     - uses: actions/upload-artifact@v7.0.1
       name: upload html files
-      if: ${{ !cancelled() }}
+      if: ${{ always() }}
       with:
         name: html-files
         path: tests/tag*.html
