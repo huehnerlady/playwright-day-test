@@ -3,7 +3,7 @@ import * as fs from "node:fs";
 import {join} from "node:path";
 
 const options = ['S', 'B', 'N'];
-const startIndex = 0
+const startIndex = 2428
 
 const takeData = async (suffix: string, imageHost: string, page: Page, onlyScreenshot: boolean = false): Promise<void> => {
     await page.screenshot({path: `screenshot-${suffix}.png`, fullPage: true});
