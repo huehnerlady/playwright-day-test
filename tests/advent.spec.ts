@@ -61,8 +61,8 @@ for (let i = startIndex; i < total; i++) {
         await page.getByText("Schlüssel ausprobieren").click();
         await page.getByText("Schlüssel einsetzen").click();
         await page.waitForTimeout(1000);
-        const input = page.locator('DAS SCHLOSS GIBT NACH');
-        if (await input.count() > 0) {
+        const input = page.getByText('lässt sich aber nicht drehen');
+        if (await input.count() <= 0) {
             console.log(`SOLUTION ${i}(${kombiName})`);
             await page.screenshot({path: `solution-${kombiName}.png`, fullPage: true});
         }
